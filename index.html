@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KINETA // 001 — LIQUID ARCHITECTURE</title>
+  <meta name="description" content="KINETA // 001 — Limited architectural garments engineered to react with light, flash and movement. 150 numbered pieces worldwide." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Fixed Minimal Architectural Header -->
+  <header class="site-header">
+    <a href="#top" class="brand-mark">KINETA <span class="mono-dim">// 001</span></a>
+    <div class="header-actions">
+      <span class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span data-i18n="header.status">ARCHIVE LOCKED</span>
+      </span>
+      <button type="button" id="lang-toggle" class="btn-ghost" aria-label="Switch Language">EN</button>
+      <button type="button" id="open-password-modal" class="btn-outline" data-i18n="header.passwordBtn">ΕΙΣΟΔΟΣ ΜΕ ΚΩΔΙΚΟ</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Full-Bleed Split Brutalist-Luxury Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow mono" data-i18n="hero.eyebrow">CAPSULE 001 // ATHENS — MILAN // 150 PCS WORLDWIDE</p>
+        <h1 class="hero-title">
+          LIQUID<br />
+          <span class="serif-italic">ARCHITECTURE</span>
+        </h1>
+        <p class="hero-sub" data-i18n="hero.sub">
+          Φορέσιμη γλυπτική με υλικά που αντιδρούν στο φλας, στον αέρα και στο φως. Κανένα εξωτερικό logo. Μόνο καθαρή σιλουέτα.
+        </p>
+
+        <div class="countdown-block" aria-label="Drop 001 Countdown">
+          <span class="countdown-label mono" data-i18n="hero.countdownLabel">EARLY ACCESS DROP ΣΕ:</span>
+          <div class="countdown-grid mono">
+            <div class="cd-cell"><span id="cd-days">21</span><small data-i18n="cd.days">ΗΜΕΡΕΣ</small></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-cell"><span id="cd-hours">00</span><small data-i18n="cd.hours">ΩΡΕΣ</small></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-cell"><span id="cd-mins">00</span><small data-i18n="cd.mins">ΛΕΠΤΑ</small></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-cell"><span id="cd-secs">00</span><small data-i18n="cd.secs">ΔΕΥΤ</small></div>
+          </div>
+        </div>
+
+        <div class="hero-ctas">
+          <a href="#waitlist" class="btn-primary" data-i18n="hero.ctaPrimary">ΜΠΕΣ ΣΤΟ EARLY ACCESS</a>
+          <a href="#archive" class="btn-secondary" data-i18n="hero.ctaSecondary">ΔΕΣ ΤΑ 4 ΚΟΜΜΑΤΙΑ ↓</a>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <div class="hero-frame">
+          <img src="assets/mercury-shell.jpg" alt="KINETA 001 — THE MERCURY SHELL" class="hero-img" />
+          <div class="frame-caption mono">
+            <span>01 // THE MERCURY SHELL</span>
+            <span>LIQUID-CHROME RELIEF</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zero-Tag Manifesto Strip -->
+    <section class="manifesto-strip" aria-label="Brand Pillars">
+      <div class="manifesto-item reveal">
+        <span class="mono manifesto-num">01 /</span>
+        <h2 data-i18n="pillar1.title">ZERO EXTERNAL LOGOS</h2>
+        <p data-i18n="pillar1.desc">Χωρίς στάμπες και ονόματα. Η κατασκευή μιλάει πριν από εσένα.</p>
+      </div>
+      <div class="manifesto-item reveal">
+        <span class="mono manifesto-num">02 /</span>
+        <h2 data-i18n="pillar2.title">CAMERA-REACTIVE MATERIALS</h2>
+        <p data-i18n="pillar2.desc">Υγρό χρώμιο, ανακλαστικά κανάλια φλας &amp; ημιδιαφανές frosted organza.</p>
+      </div>
+      <div class="manifesto-item reveal">
+        <span class="mono manifesto-num">03 /</span>
+        <h2 data-i18n="pillar3.title">NUMBERED TO 150 + NFC</h2>
+        <p data-i18n="pillar3.desc">Κάθε κομμάτι φέρει σειριακό αριθμό και chip αυθεντικότητας.</p>
+      </div>
+    </section>
+
+    <!-- Interactive 4-Piece Archive & Voting Grid -->
+    <section id="archive" class="archive-section">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow mono" data-i18n="archive.eyebrow">ARCHIVE PREVIEW // VOTE &amp; RESERVE</p>
+          <h2 class="section-title" data-i18n="archive.title">ΕΠΙΛΕΞΕ ΠΟΙΟ ΘΑ ΠΑΡΑΧΘΕΙ ΠΡΩΤΟ</h2>
+        </div>
+        <p class="section-note" data-i18n="archive.note">
+          Πάτησε πάνω σε κάθε φωτογραφία για zoom στην υφή ή επίλεξε το αγαπημένο σου για Early Access προτεραιότητα.
+        </p>
+      </div>
+
+      <div class="archive-grid">
+        <!-- Piece 01 -->
+        <article class="piece-card reveal" data-piece="01 // THE MERCURY SHELL">
+          <div class="piece-media" data-zoom-src="assets/mercury-shell.jpg" data-zoom-title="01 // THE MERCURY SHELL — 3D Liquid-Chrome Ballistic Nylon">
+            <img src="assets/mercury-shell.jpg" alt="01 // THE MERCURY SHELL" loading="lazy" />
+            <span class="zoom-badge mono" data-i18n="card.zoom">ZOOM +</span>
+            <span class="edition-badge mono">150 PCS</span>
+          </div>
+          <div class="piece-body">
+            <div class="piece-meta mono">
+              <span>01 // OUTERWEAR</span>
+              <span>BALLISTIC NYLON + 3D TPU</span>
+            </div>
+            <h3>THE MERCURY SHELL</h3>
+            <p class="piece-desc" data-i18n="piece1.desc">
+              Cropped bomber-trench με θερμοδιαμορφωμένες 3D τοπογραφικές νευρώσεις υγρού χρωμίου και μαγνητικό wrap γιακά.
+            </p>
+            <div class="piece-footer">
+              <span class="piece-price mono">EST. €390</span>
+              <button type="button" class="btn-select" data-select-piece="01 // THE MERCURY SHELL" data-i18n="card.select">ΕΠΙΛΟΓΗ ΓΙΑ DROP 001</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Piece 02 -->
+        <article class="piece-card reveal" data-piece="02 // THE PULSE SET">
+          <div class="piece-media" data-zoom-src="assets/pulse-set.jpg" data-zoom-title="02 // THE PULSE SET — 650gsm Terry & Flash-Reactive Seams">
+            <img src="assets/pulse-set.jpg" alt="02 // THE PULSE SET" loading="lazy" />
+            <span class="zoom-badge mono" data-i18n="card.zoom">ZOOM +</span>
+            <span class="edition-badge mono">150 PCS</span>
+          </div>
+          <div class="piece-body">
+            <div class="piece-meta mono">
+              <span>02 // NIGHT UNIFORM</span>
+              <span>650GSM TERRY + FLASH PIPING</span>
+            </div>
+            <h3>THE PULSE SET</h3>
+            <p class="piece-desc" data-i18n="piece2.desc">
+              Βαρύ 650gsm hoodie &amp; articulated cargo με ανάγλυφο ribcage εξωσκελετό και ραφές που ανάβουν ice-blue στο φλας.
+            </p>
+            <div class="piece-footer">
+              <span class="piece-price mono">EST. €340 SET</span>
+              <button type="button" class="btn-select" data-select-piece="02 // THE PULSE SET" data-i18n="card.select">ΕΠΙΛΟΓΗ ΓΙΑ DROP 001</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Piece 03 -->
+        <article class="piece-card reveal" data-piece="03 // THE PRISM COAT">
+          <div class="piece-media" data-zoom-src="assets/prism-coat.jpg" data-zoom-title="03 // THE PRISM COAT — Frosted Organza Veil & Titanium Clasps">
+            <img src="assets/prism-coat.jpg" alt="03 // THE PRISM COAT" loading="lazy" />
+            <span class="zoom-badge mono" data-i18n="card.zoom">ZOOM +</span>
+            <span class="edition-badge mono">150 PCS</span>
+          </div>
+          <div class="piece-body">
+            <div class="piece-meta mono">
+              <span>03 // TAILORING</span>
+              <span>FROSTED ORGANZA + CASHMERE</span>
+            </div>
+            <h3>THE PRISM COAT</h3>
+            <p class="piece-desc" data-i18n="piece3.desc">
+              Διπλή καμπαρντίνα με εσωτερικό sand-bone tailored γιλέκο, διάφανο frosted micro-ripstop κέλυφος και κλιπς τιτανίου.
+            </p>
+            <div class="piece-footer">
+              <span class="piece-price mono">EST. €460</span>
+              <button type="button" class="btn-select" data-select-piece="03 // THE PRISM COAT" data-i18n="card.select">ΕΠΙΛΟΓΗ ΓΙΑ DROP 001</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Piece 04 -->
+        <article class="piece-card reveal" data-piece="04 // THE RIBBON ARMOR">
+          <div class="piece-media" data-zoom-src="assets/ribbon-armor.jpg" data-zoom-title="04 // THE RIBBON ARMOR — 3D Sculpted Merino-Bronze Knit">
+            <img src="assets/ribbon-armor.jpg" alt="04 // THE RIBBON ARMOR" loading="lazy" />
+            <span class="zoom-badge mono" data-i18n="card.zoom">ZOOM +</span>
+            <span class="edition-badge mono">150 PCS</span>
+          </div>
+          <div class="piece-body">
+            <div class="piece-meta mono">
+              <span>04 // KNITWEAR</span>
+              <span>3D MERINO + METALLIC YARN</span>
+            </div>
+            <h3>THE RIBBON ARMOR</h3>
+            <p class="piece-desc" data-i18n="piece4.desc">
+              Unisex τρισδιάστατο πλεκτό σε obsidian &amp; molten terracotta-bronze με αιωρούμενες λωρίδες τάσης και τιτάνια κουμπώματα.
+            </p>
+            <div class="piece-footer">
+              <span class="piece-price mono">EST. €195</span>
+              <button type="button" class="btn-select" data-select-piece="04 // THE RIBBON ARMOR" data-i18n="card.select">ΕΠΙΛΟΓΗ ΓΙΑ DROP 001</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Waitlist Capture Section -->
+    <section id="waitlist" class="waitlist-section">
+      <div class="waitlist-box reveal">
+        <div class="waitlist-info">
+          <p class="eyebrow mono" data-i18n="waitlist.eyebrow">PRIVATE ACCESS // BATCH 001</p>
+          <h2 class="section-title" data-i18n="waitlist.title">ΚΛΕΙΔΩΣΕ ΠΡΟΣΒΑΣΗ 2 ΩΡΕΣ ΠΡΙΝ</h2>
+          <p class="waitlist-copy" data-i18n="waitlist.copy">
+            Το Drop 001 ανοίγει μόνο με προσωπικό κωδικό. Οι εγγεγραμμένοι στη λίστα λαμβάνουν πρόσβαση 2 ώρες πριν ανοίξει για το κοινό — μόλις εξαντληθούν τα 150 τεμάχια, η πόρτα κλείνει.
+          </p>
+          <ul class="perks-list mono">
+            <li data-i18n="waitlist.perk1">✓ 2H EARLY ACCESS PASSWORD</li>
+            <li data-i18n="waitlist.perk2">✓ PRIORITY NUMBERING (#001 – #150)</li>
+            <li data-i18n="waitlist.perk3">✓ ZERO SPAM — ΜΟΝΟ DROP ALERTS</li>
+          </ul>
+        </div>
+
+        <div class="waitlist-form-wrap">
+          <form id="waitlist-form" novalidate>
+            <div class="form-group">
+              <label for="wl-piece" class="mono" data-i18n="form.pieceLabel">ΑΓΑΠΗΜΕΝΟ ΚΟΜΜΑΤΙ (ΨΗΦΟΣ ΠΑΡΑΓΩΓΗΣ)</label>
+              <select id="wl-piece" name="piece" required>
+                <option value="01 // THE MERCURY SHELL">01 // THE MERCURY SHELL (€390)</option>
+                <option value="02 // THE PULSE SET">02 // THE PULSE SET (€340)</option>
+                <option value="03 // THE PRISM COAT">03 // THE PRISM COAT (€460)</option>
+                <option value="04 // THE RIBBON ARMOR">04 // THE RIBBON ARMOR (€195)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="wl-email" class="mono" data-i18n="form.emailLabel">EMAIL ΓΙΑ ΚΩΔΙΚΟ ACCESS *</label>
+              <input type="email" id="wl-email" name="email" placeholder="you@domain.com" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="wl-contact" class="mono" data-i18n="form.contactLabel">INSTAGRAM Ή WHATSAPP (ΠΡΟΑΙΡΕΤΙΚΟ)</label>
+                <input type="text" id="wl-contact" name="contact" placeholder="@handle / +30 69..." />
+              </div>
+              <div class="form-group form-size">
+                <label for="wl-size" class="mono" data-i18n="form.sizeLabel">ΜΕΓΕΘΟΣ</label>
+                <select id="wl-size" name="size">
+                  <option value="XS">XS</option>
+                  <option value="S">S</option>
+                  <option value="M" selected>M</option>
+                  <option value="L">L</option>
+                  <option value="XL">XL</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" id="wl-submit" class="btn-primary btn-full" data-i18n="form.submit">
+              ΕΙΣΟΔΟΣ ΣΤΟ WAITLIST
+            </button>
+            <p id="wl-error" class="form-error mono" role="alert" hidden></p>
+          </form>
+
+          <!-- VIP Queue Confirmation State -->
+          <div id="wl-success" class="vip-pass" hidden>
+            <p class="eyebrow mono" data-i18n="vip.badge">STATUS: PRIORITY QUEUE CONFIRMED</p>
+            <h3 data-i18n="vip.title">ΕΙΣΑΙ ΜΕΣΑ ΣΤΟ ARCHIVE.</h3>
+            <div class="vip-ticket mono">
+              <div>
+                <span>PASS ID</span>
+                <strong id="vip-pass-id">KINETA-001-#0482</strong>
+              </div>
+              <div>
+                <span>RESERVED VOTE</span>
+                <strong id="vip-piece-name">01 // THE MERCURY SHELL</strong>
+              </div>
+            </div>
+            <p class="vip-note" data-i18n="vip.note">
+              Κράτησε το Pass ID σου. Θα λάβεις τον κωδικό Early Access 2 ώρες πριν το επίσημο Drop. Θέλεις να ανέβεις θέσεις; Στείλε το link σε 1 φίλο.
+            </p>
+            <button type="button" id="vip-reset" class="btn-ghost mono" data-i18n="vip.another">ΕΓΓΡΑΦΗ ΑΛΛΟΥ EMAIL</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer mono">
+    <span>© 2026 KINETA LAB — ATHENS / MILAN</span>
+    <div class="footer-links">
+      <a href="#archive" data-i18n="footer.archive">ARCHIVE 001</a>
+      <a href="#waitlist" data-i18n="footer.waitlist">WAITLIST</a>
+      <a href="https://instagram.com" target="_blank" rel="noopener">INSTAGRAM</a>
+      <a href="https://tiktok.com" target="_blank" rel="noopener">TIKTOK</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Macro Fabric Inspection -->
+  <div id="lightbox-modal" class="modal" hidden aria-modal="true" role="dialog">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="lightbox-content">
+      <button type="button" class="modal-close mono" data-close-modal aria-label="Close">[ X ]</button>
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="mono"></p>
+    </div>
+  </div>
+
+  <!-- Early Access Password Modal -->
+  <div id="password-modal" class="modal" hidden aria-modal="true" role="dialog">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="password-panel">
+      <button type="button" class="modal-close mono" data-close-modal aria-label="Close">[ X ]</button>
+      <p class="eyebrow mono" data-i18n="pwModal.eyebrow">PRIVATE VAULT // DROP 001</p>
+      <h3 data-i18n="pwModal.title">ΕΙΣΑΓΩΓΗ ΚΩΔΙΚΟΥ ACCESS</h3>
+      <p class="pw-desc" data-i18n="pwModal.desc">
+        Το κατάστημα είναι κλειδωμένο για το κοινό. Αν έχεις λάβει τον κωδικό Early Access, γράψε τον παρακάτω.
+      </p>
+      <form id="password-form">
+        <input type="password" id="pw-input" class="mono" placeholder="PASSWORD" autocomplete="off" required />
+        <button type="submit" class="btn-primary btn-full" data-i18n="pwModal.submit">ΞΕΚΛΕΙΔΩΜΑ</button>
+      </form>
+      <p id="pw-feedback" class="mono pw-feedback" hidden></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
