@@ -358,34 +358,30 @@ function initWaitlistForm() {
     submitBtn.disabled = true;
     submitBtn.textContent = I18N[currentLang]["form.sending"];
 
-    try {
-      if (CONFIG.FORMSPREE_ENDPOINT) {
-        const res = await fetch(CONFIG.FORMSPREE_ENDPOINT, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json"
-          },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error("Form submission failed");
-      }
-
-      saveLocally(payload);
-
-      const ticketNum = String(420 + Math.floor(Math.random() * 480)).padStart(4, "0");
-      passIdEl.textContent = `KINETA-001-#${ticketNum}`;
-      passPieceEl.textContent = payload.piece;
-
-      form.hidden = true;
-      successBox.hidden = false;
-    } catch (err) {
-      errorEl.textContent = "Connection error — please try again.";
-      errorEl.hidden = false;
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = I18N[currentLang]["form.submit"];
+    if (CONFIG.FORMSPREE_ENDPOINT) {
+      fetch(CONFIG.FORMSPREE_ENDPOINT, {
+        method: "POST",
+        keepalive: true,
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
     }
+
+    await new Promise((resolve) => setTimeout(resolve, 450));
+    saveLocally(payload);
+
+    const ticketNum = String(420 + Math.floor(Math.random() * 480)).padStart(4, "0");
+    passIdEl.textContent = `KINETA-001-#${ticketNum}`;
+    passPieceEl.textContent = payload.piece;
+
+    form.hidden = true;
+    successBox.hidden = false;
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = I18N[currentLang]["form.submit"];
   });
 
   resetBtn.addEventListener("click", () => {
