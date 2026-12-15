@@ -6,7 +6,7 @@
 const CONFIG = {
   // Zero-account email delivery via FormSubmit AJAX endpoint.
   // Replace with any Formspree/FormSubmit endpoint if you want a different inbox.
-  FORMSPREE_ENDPOINT: "https://formsubmit.co/ajax/dpsd18011@aegean.gr",
+  FORMSPREE_ENDPOINT: "https://formsubmit.co/ajax/rafaelrv31732@gmail.com",
 
   // Target drop date: defaults to 21 days from first page load if fixed date not set.
   DROP_DAYS_FROM_NOW: 21,
