@@ -4,9 +4,8 @@
  */
 
 const CONFIG = {
-  // Zero-account email delivery via FormSubmit AJAX endpoint.
-  // Replace with any Formspree/FormSubmit endpoint if you want a different inbox.
-  FORMSPREE_ENDPOINT: "https://formsubmit.co/ajax/rafaelrv31732@gmail.com",
+  // Live Cloudflare Worker + D1 Waitlist API endpoint.
+  FORMSPREE_ENDPOINT: "https://kineta-001-waitlist.atelier-expeditions.workers.dev/api/signup",
 
   // Target drop date: defaults to 21 days from first page load if fixed date not set.
   DROP_DAYS_FROM_NOW: 21,
@@ -344,9 +343,6 @@ function initWaitlistForm() {
     }
 
     const payload = {
-      _subject: "KINETA 001 — New Waitlist Signup",
-      _template: "table",
-      _captcha: "false",
       piece: pieceSelect.value,
       email,
       contact: contactInput.value.trim(),
@@ -358,23 +354,37 @@ function initWaitlistForm() {
     submitBtn.disabled = true;
     submitBtn.textContent = I18N[currentLang]["form.sending"];
 
+    let serverPassId = "";
     if (CONFIG.FORMSPREE_ENDPOINT) {
-      fetch(CONFIG.FORMSPREE_ENDPOINT, {
-        method: "POST",
-        keepalive: true,
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify(payload)
-      }).catch(() => {});
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 4000);
+      try {
+        const res = await fetch(CONFIG.FORMSPREE_ENDPOINT, {
+          method: "POST",
+          signal: controller.signal,
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.pass_id) {
+            serverPassId = data.pass_id;
+          }
+        }
+      } catch (err) {
+        // Fallback smoothly to local pass generation if offline/timed out
+      } finally {
+        clearTimeout(timeoutId);
+      }
     }
 
-    await new Promise((resolve) => setTimeout(resolve, 450));
     saveLocally(payload);
 
-    const ticketNum = String(420 + Math.floor(Math.random() * 480)).padStart(4, "0");
-    passIdEl.textContent = `KINETA-001-#${ticketNum}`;
+    const fallbackNum = String(420 + Math.floor(Math.random() * 480)).padStart(4, "0");
+    passIdEl.textContent = serverPassId || `KINETA-001-#${fallbackNum}`;
     passPieceEl.textContent = payload.piece;
 
     form.hidden = true;
