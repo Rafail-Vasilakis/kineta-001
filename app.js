@@ -4,9 +4,9 @@
  */
 
 const CONFIG = {
-  // Paste your free Formspree URL here (e.g. "https://formspree.io/f/xxxxxxx").
-  // Leave empty ("") to store waitlist signups in localStorage during preview.
-  FORMSPREE_ENDPOINT: "",
+  // Zero-account email delivery via FormSubmit AJAX endpoint.
+  // Replace with any Formspree/FormSubmit endpoint if you want a different inbox.
+  FORMSPREE_ENDPOINT: "https://formsubmit.co/ajax/dpsd18011@aegean.gr",
 
   // Target drop date: defaults to 21 days from first page load if fixed date not set.
   DROP_DAYS_FROM_NOW: 21,
@@ -344,6 +344,9 @@ function initWaitlistForm() {
     }
 
     const payload = {
+      _subject: "KINETA 001 — New Waitlist Signup",
+      _template: "table",
+      _captcha: "false",
       piece: pieceSelect.value,
       email,
       contact: contactInput.value.trim(),
